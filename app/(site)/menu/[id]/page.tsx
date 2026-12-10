@@ -483,7 +483,7 @@ export default function MenuItemPage({ params }: { params: Promise<{ id: string 
               )}
             </div>
 
-            <div className="rounded-2xl border border-border/80 bg-card p-5 sm:p-6">
+            <div id="reviews" className="rounded-2xl border border-border/80 bg-card p-5 sm:p-6">
               <h2 className="flex items-center gap-2 text-lg font-semibold">
                 <MessageSquare className="size-5 text-primary" />
                 Reviews

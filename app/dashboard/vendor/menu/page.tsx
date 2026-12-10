@@ -125,10 +125,17 @@ export default function VendorMenuPage() {
         title="Your menu items"
         description="Add dishes, keep availability up to date and track what is live on the public menu."
         action={
-          <Button render={<Link href="/dashboard/vendor/menu/new" />} disabled={atLimit}>
-            <PlusCircle className="size-4" />
-            Add menu item
-          </Button>
+          atLimit ? (
+            <Button disabled>
+              <PlusCircle className="size-4" />
+              Add menu item
+            </Button>
+          ) : (
+            <Button render={<Link href="/dashboard/vendor/menu/new" />}>
+              <PlusCircle className="size-4" />
+              Add menu item
+            </Button>
+          )
         }
       />
 

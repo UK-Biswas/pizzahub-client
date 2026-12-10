@@ -43,12 +43,18 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  render,
+  nativeButton,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
     <ButtonPrimitive
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
+      // When the button renders as another element (e.g. a Next.js <Link>),
+      // it is no longer a native button, so Base UI must not enforce native semantics.
+      nativeButton={render ? false : nativeButton}
+      render={render}
       {...props}
     />
   )

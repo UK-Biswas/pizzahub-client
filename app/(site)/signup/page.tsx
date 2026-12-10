@@ -122,13 +122,15 @@ function SignUpForm() {
 
     setSubmitting(true);
     try {
-      const { error } = await authClient.signUp.email({
+      const payload = {
         name: name.trim(),
         email: email.trim().toLowerCase(),
         password,
         role,
         ...(role === "vendor" ? { businessName: businessName.trim() } : {}),
-      });
+      } as Parameters<typeof authClient.signUp.email>[0];
+
+      const { error } = await authClient.signUp.email(payload);
 
       if (error) {
         toast.error(error.message || "Could not create your account.");

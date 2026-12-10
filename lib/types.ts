@@ -17,6 +17,7 @@ export type MenuVendor = {
   id: string;
   name: string;
   ownerName?: string;
+  email?: string | null;
   image?: string | null;
   businessName?: string | null;
   subscriptionPlan?: "free" | "premium";

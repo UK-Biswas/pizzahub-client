@@ -55,7 +55,10 @@ export function SiteHeader() {
           ? [{ href: "/dashboard/admin/menu", label: "Moderation", icon: ShieldCheck }]
           : [];
 
-  const links = [...baseLinks, ...roleLinks];
+  const links: { href: string; label: string; icon?: typeof LayoutDashboard }[] = [
+    ...baseLinks,
+    ...roleLinks,
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
@@ -193,7 +196,7 @@ export function SiteHeader() {
                   pathname === link.href && "bg-muted text-foreground",
                 )}
               >
-                {"icon" in link && link.icon ? <link.icon className="size-4" /> : null}
+                {link.icon ? <link.icon className="size-4" /> : null}
                 {link.label}
               </Link>
             ))}

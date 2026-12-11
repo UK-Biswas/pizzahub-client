@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight, MapPin, Search, SlidersHorizontal, X } from "lucide-react";
 import { MenuItemCard } from "@/components/menu/menu-item-card";
@@ -49,6 +50,12 @@ export function MenuBrowser() {
     }),
     [searchParams],
   );
+
+  const hasActiveFilters =
+    Boolean(filters.search) ||
+    filters.category !== "all" ||
+    filters.location !== "all" ||
+    filters.sort !== "newest";
 
   const updateQuery = useCallback(
     (updates: Record<string, string | null>, resetPage = true) => {
@@ -319,17 +326,31 @@ export function MenuBrowser() {
               <EmptyState
                 className="mt-4"
                 icon={<Search className="size-6" />}
-                title="No slices match those filters"
-                description="Try a different category, widen your search or clear the filters to see everything on the menu."
+                title={
+                  hasActiveFilters
+                    ? "No slices match those filters"
+                    : "The menu is just getting started"
+                }
+                description={
+                  hasActiveFilters
+                    ? "Try a different category, widen your search or clear the filters to see everything on the menu."
+                    : "No vendors have published a menu yet. Check back soon, or join PizzaHub as a vendor and add your first item."
+                }
                 action={
-                  <Button
-                    onClick={() => {
-                      setSearchDraft("");
-                      router.push(pathname, { scroll: false });
-                    }}
-                  >
-                    Clear filters
-                  </Button>
+                  hasActiveFilters ? (
+                    <Button
+                      onClick={() => {
+                        setSearchDraft("");
+                        router.push(pathname, { scroll: false });
+                      }}
+                    >
+                      Clear filters
+                    </Button>
+                  ) : (
+                    <Button render={<Link href="/signup?role=vendor" />}>
+                      Become a vendor
+                    </Button>
+                  )
                 }
               />
             ) : (

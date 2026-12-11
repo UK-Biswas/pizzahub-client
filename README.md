@@ -113,17 +113,25 @@ The API must be running at `API_URL` for auth, data and uploads to work.
 
 ---
 
-## 🔐 Demo accounts
+## 🔐 First-run accounts
 
-Created by `npm run seed` in the server project (password `Pizza@123` unless changed):
+PizzaHub no longer ships with demo data. Run the setup script in the server project once to create the required MongoDB collections, indexes and the admin account:
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Vendor (Premium) | `mario@napoli.com` | `Pizza@123` |
-| Vendor (Free) | `giulia@verde.com` | `Pizza@123` |
-| Customer | `customer@pizzahub.com` | `Pizza@123` |
+```bash
+npm run setup
+```
 
-The admin account uses `ADMIN_EMAIL` / `ADMIN_PASSWORD` from the server `.env`.
+The admin email and password come from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in the server `.env`. Customers and vendors create their own accounts from the sign-up page.
+
+To load the optional demo marketplace for local presentations (demo vendors, menu items, orders and a transaction), run the seed script with demo mode enabled:
+
+```bash
+# PowerShell
+$env:SEED_DEMO_DATA="true"; npm run seed
+
+# macOS / Linux
+SEED_DEMO_DATA=true npm run seed
+```
 
 ---
 

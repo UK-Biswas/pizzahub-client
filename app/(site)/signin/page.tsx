@@ -156,12 +156,12 @@ function SignInForm() {
       <div className="mt-6 rounded-xl border border-border/80 bg-muted/50 p-3.5">
         <p className="flex items-center gap-1.5 text-xs font-semibold">
           <ShieldCheck className="size-3.5 text-secondary" />
-          Demo accounts
+          New to PizzaHub?
         </p>
-        <div className="mt-2 space-y-1 text-xs text-muted-foreground">
-          <p>Customer · customer@pizzahub.com / Pizza@123</p>
-          <p>Vendor · mario@napoli.com / Pizza@123</p>
-        </div>
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+          Create a free account as a customer to start ordering, or register your
+          kitchen as a vendor to publish your menu.
+        </p>
       </div>
     </AuthShell>
   );

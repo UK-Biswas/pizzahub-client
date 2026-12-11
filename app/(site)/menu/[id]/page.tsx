@@ -17,6 +17,7 @@ import {
   Plus,
   ShieldCheck,
   ShoppingBag,
+  ShoppingCart,
   Star,
   Store,
 } from "lucide-react";
@@ -34,6 +35,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/components/providers/auth-provider";
+import { useCart } from "@/components/providers/cart-provider";
 import { apiFetch } from "@/lib/api";
 import { formatCurrency, formatDate } from "@/lib/format";
 import type { MenuItem, Order, Review } from "@/lib/types";
@@ -51,6 +53,7 @@ export default function MenuItemPage({ params }: { params: Promise<{ id: string 
   const { id } = use(params);
   const router = useRouter();
   const { user } = useAuth();
+  const { addItem } = useCart();
 
   const [item, setItem] = useState<MenuItem | null>(null);
   const [related, setRelated] = useState<MenuItem[]>([]);
@@ -467,14 +470,26 @@ export default function MenuItemPage({ params }: { params: Promise<{ id: string 
                     </span>
                   </div>
 
-                  <Button type="submit" className="h-10 w-full" disabled={placing}>
-                    {placing ? (
-                      <Loader2 className="size-4 animate-spin" />
-                    ) : (
-                      <ShoppingBag className="size-4" />
-                    )}
-                    {placing ? "Sending your order…" : "Place Order"}
-                  </Button>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-10 w-full"
+                      onClick={() => addItem(item, quantity)}
+                    >
+                      <ShoppingCart className="size-4" />
+                      Add to cart
+                    </Button>
+
+                    <Button type="submit" className="h-10 w-full" disabled={placing}>
+                      {placing ? (
+                        <Loader2 className="size-4 animate-spin" />
+                      ) : (
+                        <ShoppingBag className="size-4" />
+                      )}
+                      {placing ? "Sending your order…" : "Place Order"}
+                    </Button>
+                  </div>
                   <p className="flex items-center justify-center gap-1.5 text-center text-[0.7rem] text-muted-foreground">
                     <CalendarDays className="size-3.5" />
                     No online payment needed — pay the kitchen on delivery.

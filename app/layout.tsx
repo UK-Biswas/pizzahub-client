@@ -4,6 +4,7 @@ import { Fraunces, Outfit } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/providers/auth-provider";
+import { CartProvider } from "@/components/providers/cart-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 
@@ -62,8 +63,10 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <AuthProvider>
-            {children}
-            <Toaster position="top-right" richColors closeButton />
+            <CartProvider>
+              {children}
+              <Toaster position="top-right" richColors closeButton />
+            </CartProvider>
           </AuthProvider>
         </ThemeProvider>
       </body>

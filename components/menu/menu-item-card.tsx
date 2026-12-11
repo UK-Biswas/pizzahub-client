@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, Star } from "lucide-react";
+import { MapPin, ShoppingCart, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/components/providers/cart-provider";
 import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/lib/format";
 import type { MenuItem } from "@/lib/types";
@@ -18,6 +21,7 @@ export function MenuItemCard({
 }) {
   const detailsHref = href ?? `/menu/${item.id}`;
   const isPremium = item.vendor?.subscriptionPlan === "premium";
+  const { addItem } = useCart();
 
   return (
     <article
@@ -81,14 +85,19 @@ export function MenuItemCard({
           </span>
         </div>
 
-        <Button
-          className="mt-4 w-full"
-          variant="outline"
-          render={<Link href={detailsHref} />}
-        >
-          View Details
-          <ArrowUpRight className="size-4" />
-        </Button>
+        <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
+          <Button
+            onClick={() => addItem(item)}
+            disabled={!item.isAvailable}
+            aria-label={`Add ${item.itemName} to cart`}
+          >
+            <ShoppingCart className="size-4" />
+            {item.isAvailable ? "Add to cart" : "Unavailable"}
+          </Button>
+          <Button variant="outline" render={<Link href={detailsHref} />}>
+            Details
+          </Button>
+        </div>
       </div>
     </article>
   );

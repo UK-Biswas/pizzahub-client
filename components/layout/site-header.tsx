@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { CartMenu } from "@/components/cart/cart-menu";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -101,6 +102,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <CartMenu />
           <ThemeToggle />
 
           {loading ? (
